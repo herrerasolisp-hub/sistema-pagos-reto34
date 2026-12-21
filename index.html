@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Pagos</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Bienvenido al Sistema de Pagos</h1>
+      <p class="subtitle">Gestión de crédito, historial de transacciones y progreso de pago</p>
+    </header>
+
+    <!-- Formulario de inicio de sesión -->
+    <section id="loginSection" class="card" aria-label="Inicio de sesión">
+      <h2>Iniciar Sesión</h2>
+      <form id="loginForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="username">Usuario</label>
+          <input type="text" id="username" name="username" placeholder="Ej. usuario1" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" placeholder="Contraseña" autocomplete="current-password" required>
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary">Iniciar Sesión</button>
+      </form>
+      <p id="loginFeedback" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Sección de crédito (oculta hasta iniciar sesión) -->
+    <section id="dashboard" class="card" aria-label="Panel de crédito y pagos" style="display: none;">
+      <div class="dashboard-header">
+        <div>
+          <h2>Panel de Crédito</h2>
+          <p id="usuarioActivo" class="muted"></p>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-secondary">Cerrar Sesión</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-box">
+          <span class="stat-label">Crédito Inicial</span>
+          <strong id="creditoInicialTexto" class="stat-value">$5000 USD</strong>
+        </article>
+        <article class="stat-box">
+          <span class="stat-label">Crédito Disponible</span>
+          <strong id="credito" class="stat-value">$5000 USD</strong>
+        </article>
+        <article class="stat-box">
+          <span class="stat-label">Total Pagado</span>
+          <strong id="totalPagadoTexto" class="stat-value">$0 USD</strong>
+        </article>
+      </div>
+
+      <!-- Barra de progreso -->
+      <section class="progress-section" aria-label="Progreso de pago">
+        <div class="progress-header">
+          <label for="barraProgresoFill">Porcentaje de la deuda pagada</label>
+          <span id="porcentajeTexto" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barraProgreso">
+          <div id="barraProgresoFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <!-- Formulario de pago -->
+      <section class="payment-section" aria-label="Realizar pago">
+        <h3>Realizar un Pago</h3>
+        <div class="payment-row">
+          <input type="number" id="montoPago" min="1" step="0.01" placeholder="Ingrese el monto a pagar (USD)">
+          <button type="button" id="pagarBtn" class="btn btn-primary">Realizar Pago</button>
+        </div>
+        <p id="pagoFeedback" class="feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Historial de pagos -->
+      <section class="history-section" aria-label="Historial de pagos">
+        <h3>Historial de Pagos</h3>
+        <ul id="historialPagos" class="history-list">
+          <li id="historialVacio" class="history-empty">Aún no se han registrado pagos.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
